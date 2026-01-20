@@ -1,0 +1,815 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solex Admin - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="bg-slate-50">
+    <!-- Sidebar -->
+    <div class="fixed left-0 top-0 h-screen w-64 bg-gradient-to-b from-slate-900 to-slate-800 shadow-2xl z-50">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-white">Solex Admin</h1>
+            <p class="text-slate-400 text-sm mt-1" id="admin-name">Admin</p>
+        </div>
+
+        <nav class="mt-6">
+            <a href="#" data-section="operations" class="nav-link active">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Operaciones</span>
+            </a>
+            <a href="#" data-section="clients" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+            <a href="#" data-section="testimonials" class="nav-link">
+                <i class="fa-solid fa-comments"></i>
+                <span>Testimonios</span>
+            </a>
+            <a href="#" data-section="payment-methods" class="nav-link">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Métodos de Pago</span>
+            </a>
+            <a href="#" data-section="calculator" class="nav-link">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Calculadora</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+            <button id="logoutBtn"
+                class="w-full bg-red-500/10 hover:bg-red-500/20 text-red-400 font-bold py-2 px-4 rounded-lg transition">
+                <i class="fa-solid fa-right-from-bracket mr-2"></i>
+                Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <!-- Operations Section -->
+        <div id="operations-section" class="content-section active">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Operaciones</h2>
+                <button onclick="openOperationModal()" class="btn-primary">
+                    <i class="fa-solid fa-plus mr-2"></i>
+                    Nueva Operación
+                </button>
+            </div>
+
+            <!-- Visitor Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Visitas Totales</p>
+                            <p class="text-2xl font-black text-slate-900" id="stat-total-views">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Visitantes Únicos</p>
+                            <p class="text-2xl font-black text-blue-600" id="stat-unique-visitors">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-day"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Visitas Hoy</p>
+                            <p class="text-2xl font-black text-emerald-600" id="stat-today-views">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Hora Perú</p>
+                            <p class="text-lg font-black text-amber-600" id="stat-peru-time">--:--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countries Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4 mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-slate-900">Visitantes por País</p>
+                        <p class="text-xs text-slate-500">Top países con más visitas</p>
+                    </div>
+                </div>
+                <div id="countries-list" class="flex flex-wrap gap-2">
+                    <span class="text-slate-400 text-sm">Cargando...</span>
+                </div>
+            </div>
+
+            <!-- Generator Panel -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800">Generador Automático</h3>
+                            <p class="text-xs text-slate-500">Simulación de operaciones aleatorias</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-slate-600">Cada (min):</label>
+                            <input type="number" id="gen-interval" value="1" min="0.5" step="0.5"
+                                class="w-16 px-2 py-1 rounded border text-center font-bold">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-slate-600">Cant:</label>
+                            <input type="number" id="gen-count" value="1" min="1" max="5"
+                                class="w-12 px-2 py-1 rounded border text-center font-bold">
+                        </div>
+
+                        <div class="h-8 w-px bg-indigo-200 mx-2"></div>
+
+                        <div class="text-xs font-mono text-indigo-600 font-bold min-w-[60px]" id="gen-timer"></div>
+
+                        <button id="btn-generate-now" onclick="generateOperationNow()"
+                            class="px-4 py-2 bg-white text-indigo-600 font-bold text-xs rounded-lg border border-indigo-200 hover:bg-indigo-50 transition shadow-sm">
+                            <i class="fa-solid fa-bolt mr-1"></i> Ahora
+                        </button>
+
+                        <button id="btn-toggle-generator" onclick="toggleGenerator()"
+                            class="min-w-[120px] px-4 py-2 bg-slate-200 text-slate-500 font-bold text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-power-off"></i> <span id="gen-status-text">OFF</span>
+                        </button>
+                    </div>
+
+                    <!-- Debug Console -->
+                    <div id="debug-console"
+                        class="mt-4 p-2 bg-slate-900 text-green-400 font-mono text-xs rounded h-24 overflow-y-auto hidden">
+                        <div>> Sistema listo.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <table class="w-full">
+                    <thead class=" bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">ID</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Cliente</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Fecha</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Cambio</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Monto</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Estado</th>
+                            <th class="px-6 py-4 text-right text-xs font-bold text-slate-600 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="operations-table">
+                        <tr>
+                            <td colspan="6" class="px-6 py-8 text-center text-slate-400">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="pagination-operations" class="mt-4 flex justify-end gap-2 p-4"></div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div id="testimonials-section" class="content-section">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Testimonios</h2>
+                <button onclick="openTestimonialModal()" class="btn-primary">
+                    <i class="fa-solid fa-plus mr-2"></i>
+                    Nuevo Testimonio
+                </button>
+            </div>
+
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="text-center text-slate-400 py-8">Cargando...</div>
+            </div>
+        </div>
+
+        <!-- Payment Methods Section -->
+        <div id="payment-methods-section" class="content-section">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Métodos de Pago</h2>
+                <button onclick="openPaymentMethodModal()" class="btn-primary">
+                    <i class="fa-solid fa-plus mr-2"></i>
+                    Nuevo Método
+                </button>
+            </div>
+
+            <div id="payment-methods-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center text-slate-400 py-8">Cargando...</div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculator-section" class="content-section">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Calculadora</h2>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex gap-2 mb-6">
+                <button
+                    class="calculator-tab-btn active bg-indigo-500 text-white px-4 py-2 rounded-lg font-bold transition"
+                    data-tab="monedas" onclick="switchCalculatorTab('monedas')">
+                    <i class="fa-solid fa-coins mr-2"></i>Monedas
+                </button>
+                <button class="calculator-tab-btn bg-slate-100 text-slate-600 px-4 py-2 rounded-lg font-bold transition"
+                    data-tab="comisiones" onclick="switchCalculatorTab('comisiones')">
+                    <i class="fa-solid fa-percent mr-2"></i>Comisiones
+                </button>
+                <button class="calculator-tab-btn bg-slate-100 text-slate-600 px-4 py-2 rounded-lg font-bold transition"
+                    data-tab="cupones" onclick="switchCalculatorTab('cupones')">
+                    <i class="fa-solid fa-ticket mr-2"></i>Cupones
+                </button>
+                <button class="calculator-tab-btn bg-slate-100 text-slate-600 px-4 py-2 rounded-lg font-bold transition"
+                    data-tab="config" onclick="switchCalculatorTab('config')">
+                    <i class="fa-solid fa-cog mr-2"></i>Config
+                </button>
+            </div>
+
+            <!-- Monedas Tab -->
+            <div id="tab-monedas" class="calculator-tab-content">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">
+                        <i class="fa-solid fa-exchange-alt mr-2 text-indigo-500"></i>
+                        Tipos de Cambio
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-4">Edita los tipos de cambio respecto al dólar (PP = 1.00 USD)
+                    </p>
+                    <div id="monedas-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="text-center text-slate-400 py-8">Cargando...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comisiones Tab -->
+            <div id="tab-comisiones" class="calculator-tab-content hidden">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">
+                        <i class="fa-solid fa-table mr-2 text-indigo-500"></i>
+                        Matriz de Comisiones por Par
+                    </h3>
+
+                    <!-- Explanation Box -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                        <p class="text-sm text-blue-800 mb-2">
+                            <i class="fa-solid fa-info-circle mr-1"></i>
+                            <strong>¿Cómo funciona?</strong> Cada celda representa la comisión cuando un usuario envía
+                            la moneda de la FILA y recibe la moneda de la COLUMNA.
+                        </p>
+                        <div class="flex gap-4 text-xs">
+                            <span class="flex items-center gap-1">
+                                <span class="w-4 h-4 bg-red-100 rounded"></span>
+                                <span class="text-red-700">Valor positivo = Comisión (reduces lo que recibe)</span>
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="w-4 h-4 bg-green-100 rounded"></span>
+                                <span class="text-green-700">Valor negativo = Bonificación (aumenta lo que
+                                    recibe)</span>
+                            </span>
+                        </div>
+                        <p class="text-xs text-blue-600 mt-2">
+                            <strong>Ejemplo:</strong> Si PEN→USDT tiene 5%, al enviar 100 PEN se descuenta 5% antes de
+                            convertir.
+                        </p>
+                    </div>
+
+                    <div id="comisiones-matrix">
+                        <div class="text-center text-slate-400 py-8">Cargando...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cupones Tab -->
+            <div id="tab-cupones" class="calculator-tab-content hidden">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">
+                                <i class="fa-solid fa-ticket mr-2 text-indigo-500"></i>
+                                Cupones Promocionales
+                            </h3>
+                            <p class="text-sm text-slate-500">Crea códigos de descuento que los usuarios pueden ingresar
+                            </p>
+                        </div>
+                        <button onclick="openAddCuponModal()" class="btn-primary">
+                            <i class="fa-solid fa-plus mr-2"></i>Nuevo Cupón
+                        </button>
+                    </div>
+                    <div id="cupones-list" class="space-y-3">
+                        <div class="text-center text-slate-400 py-8">Cargando...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Config Tab -->
+            <div id="tab-config" class="calculator-tab-content hidden">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">
+                        <i class="fa-solid fa-sliders mr-2 text-indigo-500"></i>
+                        Configuración General
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Comisión de Envío -->
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <h4 class="font-bold text-slate-700 mb-3">Comisión de Envío</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-sm text-slate-500">Porcentaje (%)</label>
+                                    <input type="number" id="comision-envio-porcentaje" step="0.1"
+                                        class="w-full px-3 py-2 border rounded-lg font-mono">
+                                </div>
+                                <div>
+                                    <label class="text-sm text-slate-500">IGV sobre comisión (%)</label>
+                                    <input type="number" id="comision-igv" step="0.1"
+                                        class="w-full px-3 py-2 border rounded-lg font-mono">
+                                </div>
+                                <button onclick="updateComisionEnvio()" class="btn-primary w-full">
+                                    <i class="fa-solid fa-save mr-2"></i>Guardar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <h4 class="font-bold text-slate-700 mb-3">WhatsApp de Contacto</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-sm text-slate-500">Número (con código de país)</label>
+                                    <input type="text" id="config-whatsapp" placeholder="51938113843"
+                                        class="w-full px-3 py-2 border rounded-lg font-mono">
+                                </div>
+                                <button onclick="updateWhatsapp()" class="btn-primary w-full">
+                                    <i class="fa-solid fa-save mr-2"></i>Guardar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clients Section -->
+        <div id="clients-section" class="content-section">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Clientes Registrados</h2>
+                <div class="flex gap-3">
+                    <!-- Search -->
+                    <div class="relative">
+                        <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="client-search" placeholder="Buscar cliente..."
+                            onkeyup="filterClients(this.value)"
+                            class="pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-64 focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
+                    </div>
+                    <button onclick="loadClients()" class="btn-secondary">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Total Clientes</p>
+                            <p class="text-2xl font-black text-slate-900" id="stat-total-clients">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Verificados</p>
+                            <p class="text-2xl font-black text-emerald-600" id="stat-verified-clients">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Sin Verificar</p>
+                            <p class="text-2xl font-black text-rose-600" id="stat-unverified-clients">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">VIP (Oro+)</p>
+                            <p class="text-2xl font-black text-amber-600" id="stat-vip-clients">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Cliente</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-600 uppercase">Contacto</th>
+                            <th class="px-6 py-4 text-center text-xs font-bold text-slate-600 uppercase">Nivel</th>
+                            <th class="px-6 py-4 text-center text-xs font-bold text-slate-600 uppercase">Operaciones
+                            </th>
+                            <th class="px-6 py-4 text-center text-xs font-bold text-slate-600 uppercase">Estado</th>
+                            <th class="px-6 py-4 text-right text-xs font-bold text-slate-600 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-table">
+                        <!-- Data injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Operation Modal -->
+    <div id="operation-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Nueva Operación</h3>
+                <button onclick="closeOperationModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="operation-form" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ID Operación</label>
+                        <input type="text" id="op-id" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Fecha</label>
+                        <input type="text" id="op-fecha" required class="form-input">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Moneda Envío</label>
+                        <select id="op-moneda-envio" required class="form-input">
+                            <option value="PP">🔵 PayPal</option>
+                            <option value="USDT">🪙 USDT</option>
+                            <option value="PEN">🇵🇪 PEN (Soles)</option>
+                            <option value="VEF">🇻🇪 VES (Bolívares)</option>
+                            <option value="COP">🇨🇴 COP (Pesos)</option>
+                            <option value="CLP">🇨🇱 CLP (Pesos)</option>
+                            <option value="ARS">🇦🇷 ARS (Pesos)</option>
+                            <option value="USD">🇺🇸 USD (Dólares)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Moneda Recibo</label>
+                        <select id="op-moneda-recibo" required class="form-input">
+                            <option value="PP">🔵 PayPal</option>
+                            <option value="USDT">🪙 USDT</option>
+                            <option value="PEN">🇵🇪 PEN (Soles)</option>
+                            <option value="VEF">🇻🇪 VES (Bolívares)</option>
+                            <option value="COP">🇨🇴 COP (Pesos)</option>
+                            <option value="CLP">🇨🇱 CLP (Pesos)</option>
+                            <option value="ARS">🇦🇷 ARS (Pesos)</option>
+                            <option value="USD">🇺🇸 USD (Dólares)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Monto Final</label>
+                        <input type="number" step="0.01" id="op-monto" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Estado</label>
+                        <select id="op-estado" required class="form-input">
+                            <option value="FINALIZADO">FINALIZADO</option>
+                            <option value="PROCESANDO">PROCESANDO</option>
+                            <option value="PENDIENTE">PENDIENTE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closeOperationModal()" class="btn-secondary flex-1">Cancelar</button>
+                    <button type="submit" class="btn-primary flex-1">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Testimonial Modal -->
+    <div id="testimonial-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Nuevo Testimonio</h3>
+                <button onclick="closeTestimonialModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="testimonial-form" class="space-y-4">
+                <input type="hidden" id="test-id">
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Nombre</label>
+                    <input type="text" id="test-nombre" required class="form-input">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Ubicación</label>
+                    <input type="text" id="test-ubicacion" required class="form-input">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Ruta Foto</label>
+                    <input type="text" id="test-foto" required class="form-input"
+                        placeholder="https://... o assets/img/...">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Testimonio</label>
+                    <textarea id="test-testimonio" rows="4" required class="form-input"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Calificación</label>
+                    <select id="test-calificacion" required class="form-input">
+                        <option value="5">5 Estrellas</option>
+                        <option value="4">4 Estrellas</option>
+                        <option value="3">3 Estrellas</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closeTestimonialModal()"
+                        class="btn-secondary flex-1">Cancelar</button>
+                    <button type="submit" class="btn-primary flex-1">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Method Modal -->
+    <div id="payment-method-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Nuevo Método de Pago</h3>
+                <button onclick="closePaymentMethodModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="payment-method-form" class="space-y-4">
+                <input type="hidden" id="pm-id">
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Nombre</label>
+                    <input type="text" id="pm-nombre" required class="form-input">
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <p class="text-xs font-bold text-slate-500 mb-3 uppercase">Elige icono O imagen (si pones imagen, se
+                        ignora el icono)</p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Icono (Font Awesome)</label>
+                            <input type="text" id="pm-icono" class="form-input" placeholder="fa-brands fa-paypal">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Ruta de Imagen (opcional)</label>
+                            <input type="text" id="pm-imagen" class="form-input"
+                                placeholder="assets/img/payment_methods/foto.png">
+                            <p class="text-[10px] text-slate-400 mt-1">Recomendado:
+                                <code>assets/img/payment_methods/nombre.png</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Color (para icono)</label>
+                    <input type="color" id="pm-color" class="form-input">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Descripción</label>
+                    <input type="text" id="pm-descripcion" required class="form-input">
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="pm-activo" class="mr-2">
+                    <label class="text-sm font-bold text-slate-700">Activo</label>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closePaymentMethodModal()"
+                        class="btn-secondary flex-1">Cancelar</button>
+                    <button type="submit" class="btn-primary flex-1">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Coupon Modal -->
+    <div id="cupon-modal" class="modal">
+        <div class="modal-content max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900" id="cupon-modal-title">Nuevo Cupón</h3>
+                <button onclick="closeCuponModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form onsubmit="event.preventDefault(); saveCupon();" class="space-y-4">
+                <input type="hidden" id="cupon-id">
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Código del Cupón *</label>
+                    <input type="text" id="cupon-codigo" required
+                        class="w-full px-4 py-2 border border-slate-300 rounded-lg uppercase font-mono text-lg focus:ring-2 focus:ring-indigo-500"
+                        placeholder="PROMO2026">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Descripción</label>
+                    <input type="text" id="cupon-descripcion"
+                        class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        placeholder="Descuento especial">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Descuento (%) *</label>
+                    <input type="number" id="cupon-descuento" required step="0.1" min="0.1" max="100"
+                        class="w-full px-4 py-2 border border-slate-300 rounded-lg font-mono focus:ring-2 focus:ring-indigo-500"
+                        placeholder="10">
+                </div>
+
+                <!-- Currency Filters -->
+                <div class="bg-slate-50 rounded-lg p-4">
+                    <label class="block text-sm font-bold text-slate-700 mb-3">
+                        <i class="fa-solid fa-filter mr-1"></i>
+                        Aplicar a:
+                    </label>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs text-slate-500 mb-1 block">Moneda de Envío</label>
+                            <select id="cupon-moneda-envio" class="w-full px-3 py-2 border rounded-lg text-sm">
+                                <option value="">Todas las monedas</option>
+                                <option value="PP">PP (PayPal)</option>
+                                <option value="PEN">PEN (Soles)</option>
+                                <option value="CLP">CLP (Pesos Chile)</option>
+                                <option value="COP">COP (Pesos Colombia)</option>
+                                <option value="USDT">USDT (Tether)</option>
+                                <option value="ARS">ARS (Pesos Argentina)</option>
+                                <option value="VEF">VEF (Bolívares)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-500 mb-1 block">Moneda de Recepción</label>
+                            <select id="cupon-moneda-recibe" class="w-full px-3 py-2 border rounded-lg text-sm">
+                                <option value="">Todas las monedas</option>
+                                <option value="PP">PP (PayPal)</option>
+                                <option value="PEN">PEN (Soles)</option>
+                                <option value="CLP">CLP (Pesos Chile)</option>
+                                <option value="COP">COP (Pesos Colombia)</option>
+                                <option value="USDT">USDT (Tether)</option>
+                                <option value="ARS">ARS (Pesos Argentina)</option>
+                                <option value="VEF">VEF (Bolívares)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2">
+                        <i class="fa-solid fa-info-circle mr-1"></i>
+                        Deja en "Todas" para cupón global. Selecciona una o ambas para filtrar.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Fecha de Expiración</label>
+                    <input type="date" id="cupon-expiracion"
+                        class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    <p class="text-xs text-slate-400 mt-1">Dejar vacío para cupón sin vencimiento</p>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closeCuponModal()" class="btn-secondary flex-1">Cancelar</button>
+                    <button type="submit" class="btn-primary flex-1">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Client Edit Modal -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Editar Cliente</h3>
+                <button onclick="closeClientModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="client-form" class="space-y-4">
+                <input type="hidden" id="client-id">
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Nombre</label>
+                    <input type="text" id="client-nombre" required class="form-input">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Email</label>
+                    <input type="email" id="client-email" required class="form-input">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">WhatsApp</label>
+                    <input type="text" id="client-whatsapp" class="form-input" placeholder="+51 999 999 999">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Nivel</label>
+                    <select id="client-level" required class="form-input">
+                        <option value="unverified">❌ Sin Verificar</option>
+                        <option value="bronce">🥉 Bronce</option>
+                        <option value="plata">🥈 Plata</option>
+                        <option value="oro">🥇 Oro</option>
+                        <option value="platino">💎 Platino</option>
+                        <option value="diamante">👑 Diamante</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="client-active" class="w-5 h-5 rounded text-emerald-500">
+                        <span class="text-sm font-bold text-slate-700">Cuenta Activa</span>
+                    </label>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closeClientModal()" class="btn-secondary flex-1">Cancelar</button>
+                    <button type="submit" class="btn-primary flex-1">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script src="js/operations.js"></script>
+    <script src="js/testimonials.js"></script>
+    <script src="js/payment-methods.js"></script>
+    <script src="js/clients.js"></script>
+    <script src="js/generator.js?v=2.1"></script>
+    <script src="js/calculator.js"></script>
+</body>
+
+</html>
