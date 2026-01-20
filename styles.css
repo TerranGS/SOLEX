@@ -1,0 +1,632 @@
+:root {
+    --bg-deep: #020617;
+    --surface: #0f172a;
+    --accent: #10b981;
+    --accent-glow: rgba(16, 185, 129, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-deep);
+    color: #f1f5f9;
+    overflow-x: hidden;
+}
+
+.mesh-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(5, 150, 105, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1) 0%, var(--bg-deep) 100%);
+}
+
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+}
+
+.glass-card {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-nav {
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mono-font {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+@keyframes blob-move {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(40px, -60px) scale(1.15);
+    }
+
+    66% {
+        transform: translate(-30px, 30px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.2;
+    z-index: -1;
+    animation: blob-move 18s infinite alternate ease-in-out;
+}
+
+@keyframes float-particle {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.5;
+    }
+
+    80% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.text-glow {
+    text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+}
+
+/* ============================================ */
+/* ELECTRIC NEON CARD EFFECT */
+/* ============================================ */
+
+.neon-card-wrapper {
+    position: relative;
+    border-radius: 3rem;
+    padding: 3px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.2) 0%, transparent 100%);
+    overflow: hidden;
+}
+
+.neon-card-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 3rem;
+    padding: 3px;
+    background: conic-gradient(from var(--neon-angle, 0deg),
+            transparent 0%,
+            #10b981 10%,
+            #34d399 20%,
+            transparent 30%,
+            transparent 70%,
+            #10b981 80%,
+            #34d399 90%,
+            transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: neon-rotate 4s linear infinite;
+    opacity: 1;
+    pointer-events: none;
+}
+
+.neon-card-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 4rem;
+    background: conic-gradient(from var(--neon-angle, 0deg),
+            transparent 0%,
+            rgba(16, 185, 129, 0.3) 10%,
+            rgba(52, 211, 153, 0.2) 20%,
+            transparent 30%,
+            transparent 70%,
+            rgba(16, 185, 129, 0.3) 80%,
+            rgba(52, 211, 153, 0.2) 90%,
+            transparent 100%);
+    filter: blur(30px);
+    animation: neon-rotate 4s linear infinite;
+    z-index: -1;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.neon-card-inner {
+    position: relative;
+    background: rgba(2, 6, 23, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: calc(3rem - 3px);
+    z-index: 1;
+}
+
+@property --neon-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes neon-rotate {
+    0% {
+        --neon-angle: 0deg;
+    }
+
+    100% {
+        --neon-angle: 360deg;
+    }
+}
+
+/* Hover effect - intensifica el glow */
+.neon-card-wrapper:hover::after {
+    opacity: 1;
+    filter: blur(40px);
+}
+
+.neon-card-wrapper:hover::before {
+    animation-duration: 2s;
+}
+
+/* Glow pulsante opcional */
+@keyframes neon-pulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        filter: blur(30px);
+    }
+
+    50% {
+        opacity: 1;
+        filter: blur(40px);
+    }
+}
+
+.neon-card-wrapper.pulse::after {
+    animation: neon-rotate 4s linear infinite, neon-pulse 2s ease-in-out infinite;
+}
+
+/* Responsive adjustments para neon card - OPTIMIZADO PARA MOBILE */
+@media (max-width: 768px) {
+    .neon-card-wrapper {
+        border-radius: 1.5rem;
+    }
+
+    .neon-card-wrapper::before {
+        border-radius: 1.5rem;
+        /* Animación más rápida y simple en móvil */
+        animation: none;
+        background: linear-gradient(135deg, #10b981 0%, transparent 50%, #10b981 100%);
+    }
+
+    .neon-card-wrapper::after {
+        border-radius: 2rem;
+        inset: -5px;
+        /* Reducir blur para mejor rendimiento */
+        filter: blur(10px);
+        /* Desactivar animaciones pesadas */
+        animation: none;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.4) 0%, transparent 50%, rgba(16, 185, 129, 0.4) 100%);
+        opacity: 0.6;
+    }
+
+    .neon-card-inner {
+        border-radius: calc(1.5rem - 3px);
+    }
+
+    /* Desactivar pulse en móvil */
+    .neon-card-wrapper.pulse::after {
+        animation: none;
+    }
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
+@keyframes payment-marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-payment-marquee {
+    display: flex;
+    animation: payment-marquee 45s linear infinite;
+    width: max-content;
+}
+
+@keyframes testimonial-slider {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-testimonial-slider {
+    display: flex;
+    animation: testimonial-slider 70s linear infinite;
+    width: max-content;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes promo-marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-promo-marquee {
+    display: inline-flex;
+    animation: promo-marquee 40s linear infinite;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN - MEDIA QUERIES */
+/* ============================================ */
+
+/* Tablets y pantallas medianas (max-width: 1024px) */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 4rem !important;
+    }
+
+    .text-\[5\.5rem\],
+    .text-\[7rem\] {
+        font-size: 4rem !important;
+    }
+
+    .px-10 {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .py-72 {
+        padding-top: 8rem;
+        padding-bottom: 8rem;
+    }
+
+    .gap-16 {
+        gap: 2rem;
+    }
+}
+
+/* Móviles grandes y tablets pequeñas (max-width: 768px) */
+@media (max-width: 768px) {
+
+    /* Banner promocional */
+    .bg-\[\#059669\] {
+        font-size: 7px;
+    }
+
+    /* Navegación */
+    nav .glass-nav {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        height: auto;
+        min-height: 60px;
+        border-radius: 1rem;
+    }
+
+    nav .w-10 {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    /* Hero section */
+    #hero {
+        padding-top: 8rem !important;
+        padding-bottom: 4rem !important;
+        min-height: auto !important;
+    }
+
+    h1,
+    .text-\[5\.5rem\],
+    .text-\[7rem\] {
+        font-size: 2.5rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .text-xl,
+    .text-2xl {
+        font-size: 1rem !important;
+    }
+
+    /* Widget en mobile */
+    .lg\:col-span-5>div {
+        max-width: 100% !important;
+    }
+
+    .rounded-\[3rem\] {
+        border-radius: 1.5rem;
+    }
+
+    /* Beneficios grid */
+    .grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Botones */
+    .px-14 {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .py-6 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .rounded-\[2rem\] {
+        border-radius: 1rem;
+    }
+
+    /* Métodos de pago */
+    .animate-payment-marquee .inline-flex {
+        padding: 1.5rem 2rem;
+    }
+
+    /* Tabla de transacciones - ocultar en móvil */
+    table {
+        display: none;
+    }
+
+    /* Guía pasos */
+    .grid.lg\:grid-cols-4 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .p-14 {
+        padding: 2rem;
+    }
+
+    .rounded-\[4rem\] {
+        border-radius: 1.5rem;
+    }
+
+    /* Testimonios */
+    .animate-testimonial-slider .inline-block {
+        width: 300px !important;
+    }
+
+    /* Footer */
+    footer .py-40 {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    footer .grid.md\:grid-cols-12 {
+        grid-template-columns: 1fr !important;
+    }
+
+    footer .gap-20 {
+        gap: 2rem;
+    }
+
+    /* Secciones padding */
+    .py-72 {
+        padding-top: 4rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .py-32 {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    .mb-36 {
+        margin-bottom: 2rem !important;
+    }
+
+    .mb-24 {
+        margin-bottom: 2rem !important;
+    }
+
+    /* Títulos de sección */
+    .text-6xl,
+    .text-\[5\.5rem\] {
+        font-size: 2rem !important;
+    }
+
+    .text-5xl {
+        font-size: 1.875rem !important;
+    }
+
+    .text-4xl {
+        font-size: 1.5rem !important;
+    }
+
+    .text-3xl {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Móviles pequeños (max-width: 640px) */
+@media (max-width: 640px) {
+
+    /* Navegación móvil */
+    nav {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    nav .text-xl {
+        font-size: 1rem !important;
+    }
+
+    nav button {
+        padding: 0.5rem 1rem;
+        font-size: 8px !important;
+    }
+
+    /* Hero */
+    h1,
+    .text-\[5\.5rem\],
+    .text-\[7rem\] {
+        font-size: 2rem !important;
+    }
+
+    /* Ocultar console stats en móvil pequeño */
+    .group\/console {
+        display: none;
+    }
+
+    /* Widget */
+    .bg-\[\#020617\]\/80 {
+        padding: 1.5rem;
+    }
+
+    .text-\[28px\] {
+        font-size: 1.25rem !important;
+    }
+
+    .h-\[64px\] {
+        height: 48px !important;
+    }
+
+    .h-\[56px\] {
+        height: 44px !important;
+    }
+
+    /* Estadísticas en tarjetas */
+    .space-y-12 {
+        gap: 1.5rem;
+    }
+
+    /* Chatbot */
+    .fixed.bottom-10.right-10 {
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .w-16.h-16 {
+        width: 3.5rem !important;
+        height: 3.5rem !important;
+    }
+
+    /* Ajustes generales */
+    .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .max-w-7xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Títulos más pequeños */
+    .text-2xl {
+        font-size: 1.125rem !important;
+    }
+
+    .text-lg {
+        font-size: 1rem !important;
+    }
+}
+
+/* Modern mobile cards for transaction history */
+@media (max-width: 1023px) {
+    .lg\:hidden {
+        display: block !important;
+    }
+
+    .hidden.lg\:block {
+        display: none !important;
+    }
+}
+
+/* Utility classes for responsive behavior */
+.mobile-hide {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mobile-hide {
+        display: none;
+    }
+
+    .mobile-show {
+        display: block !important;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 768px) {
+
+    button,
+    a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}

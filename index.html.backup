@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solex Onyx | Digital Asset Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Select2 for currency selector -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- jQuery (required for Simulador.js) -->
+    <script src="js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <!-- Calculator dependencies -->
+    <script src="js/money.js"></script>
+    <script src="js/numeral.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="mesh-background"></div>
+    <div class="noise"></div>
+
+    <!-- Banner Promocional -->
+    <div
+        class="bg-[#059669] text-white py-2.5 overflow-hidden whitespace-nowrap fixed top-0 left-0 right-0 z-[60] shadow-[0_4px_20px_rgba(16,185,129,0.3)]">
+        <div class="flex animate-promo-marquee gap-20 items-center">
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-gift text-white/80"></i>
+                <span class="text-white drop-shadow-sm">¡REGÍSTRATE AHORA Y OBTÉN HASTA +5% EN TUS INTERCAMBIOS!</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-crown text-white/80"></i>
+                <span class="text-white drop-shadow-sm">SISTEMA DE LEALTAD ONYX: TASAS PREFERENCIALES PARA USUARIOS
+                    REGISTRADOS</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-bolt text-white/80"></i>
+                <span class="text-white drop-shadow-sm">OPCIONAL: REGISTRA TU CUENTA PARA ACELERAR TUS
+                    LIQUIDACIONES</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-star text-white/80"></i>
+                <span class="text-white drop-shadow-sm">BONO DE BIENVENIDA ACTIVO: +5% ADICIONAL EN TU PRIMERA OPERACIÓN
+                    REGISTRADA</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed top-12 left-0 right-0 z-40 px-6 transition-all">
+        <div
+            class="max-w-7xl mx-auto glass-nav rounded-[2rem] border border-white/5 h-20 flex justify-between items-center px-10 shadow-2xl">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-[0_0_30px_rgba(16,185,129,0.4)]">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black text-white tracking-tighter leading-none">SOLEX</span>
+                    <span class="text-[9px] font-black text-emerald-500 uppercase tracking-[0.4em]">Onyx Protocol</span>
+                </div>
+            </div>
+
+            <div
+                class="hidden lg:flex items-center gap-14 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                <a href="#hero" class="hover:text-white transition-all hover:tracking-[0.3em]">INICIO</a>
+                <a href="#history" class="hover:text-white transition-all hover:tracking-[0.3em]">REGISTRO</a>
+                <a href="#guide" class="hover:text-white transition-all hover:tracking-[0.3em]">SISTEMA</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-white text-slate-900 text-[10px] font-black uppercase tracking-[0.2em] px-10 py-3.5 rounded-2xl transition-all hover:bg-emerald-500 hover:text-white shadow-xl active:scale-95">
+                    ACCESO
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative pt-60 pb-60 overflow-hidden min-h-[95vh] flex items-center">
+            <div
+                class="absolute top-0 left-1/4 w-[1000px] h-[1000px] bg-emerald-500/5 blur-[150px] rounded-full -z-10 animate-pulse">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+
+                <!-- Lado Izquierdo -->
+                <div class="lg:col-span-7 space-y-12">
+
+                    <div class="space-y-8">
+                        <div
+                            class="inline-flex items-center gap-3 px-6 py-3 bg-emerald-500/10 rounded-full border border-emerald-400/30 text-[9px] font-black uppercase tracking-[0.25em] text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.15)] backdrop-blur-md">
+                            <i class="fa-solid fa-shield-halved text-emerald-400 animate-pulse"></i>
+                            INFRAESTRUCTURA BLINDADA: +2 AÑOS DE SOLIDEZ Y SEGURIDAD CERTIFICADA
+                        </div>
+
+                        <div class="space-y-4">
+                            <h1
+                                class="text-[5.5rem] md:text-[7rem] font-extrabold text-white leading-[1] tracking-tight">
+                                Tu dinero <br>
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-200 to-teal-400 italic font-black">
+                                    sin fronteras.
+                                </span>
+                            </h1>
+                        </div>
+
+                        <p class="text-xl md:text-2xl text-slate-400 max-w-2xl leading-relaxed font-medium opacity-90">
+                            Envía y recibe dinero en <span class="text-white font-bold">minutos</span>. Conectamos <span
+                                class="text-emerald-400 font-bold">8 países</span> con métodos de pago locales y el
+                            respaldo de una infraestructura líder con más de 2 años operando.
+                        </p>
+                    </div>
+
+                    <!-- Lista Técnica de Beneficios -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8 border-l-2 border-emerald-500/10 pl-8">
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-bolt text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">PAGOS
+                                    LOCALES</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Transferencias en minutos.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-shield-halved text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">2 AÑOS
+                                    OPERANDO</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Trayectoria y confianza
+                                    real.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-globe-americas text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">PRESENCIA
+                                    REGIONAL</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Activos en más de 8
+                                    países.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-headset text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">SOPORTE
+                                    24/7</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Atención directa y humana.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-6 pt-4">
+                        <button
+                            class="group/btn relative w-full md:w-auto overflow-hidden px-14 py-6 bg-gradient-to-br from-emerald-500 to-emerald-700 text-white rounded-[2rem] font-black text-sm uppercase tracking-[0.3em] shadow-[0_20px_40px_-10px_rgba(16,185,129,0.5)] transition-all hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-15px_rgba(16,185,129,0.6)] active:scale-95 active:translate-y-0 text-center">
+                            <span class="relative flex items-center justify-center gap-4">
+                                EMPEZAR CAMBIO
+                                <i
+                                    class="fa-solid fa-arrow-right-long text-xs transition-transform group-hover/btn:translate-x-2"></i>
+                            </span>
+                        </button>
+
+                        <div class="relative group/console">
+                            <div
+                                class="absolute -inset-1 bg-emerald-500/10 rounded-[2rem] blur-xl opacity-0 group-hover/console:opacity-100 transition-opacity">
+                            </div>
+                            <div
+                                class="relative bg-slate-950/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] p-1 flex items-center shadow-2xl">
+                                <div class="flex items-center gap-4 pl-6 pr-6 py-3 border-r border-white/5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                                        <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-sm"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-white text-lg font-black mono-font tracking-tighter leading-none">+12,501</span>
+                                        <span
+                                            class="text-slate-600 text-[7px] font-black uppercase tracking-[0.1em] mt-1.5 flex items-center gap-1.5">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                            REMISIONES HOY
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 pl-6 pr-8 py-3 bg-white/[0.01] rounded-r-[1.9rem]">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center">
+                                        <i class="fa-solid fa-bolt-lightning text-emerald-500 text-xs"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-emerald-400 text-lg font-black mono-font tracking-tighter leading-none italic">7.2<span
+                                                class="text-[10px] ml-0.5 opacity-50 not-italic uppercase">m</span></span>
+                                        <span
+                                            class="text-slate-600 text-[7px] font-black uppercase tracking-[0.1em] mt-1.5">TIEMPO
+                                            RECORD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Derecho: Widget -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative group w-full max-w-[540px]">
+                        <div
+                            class="absolute -inset-10 bg-emerald-500/10 blur-[100px] rounded-full opacity-50 group-hover:opacity-100 transition-all">
+                        </div>
+
+                        <!-- Widget Inline -->
+                        <div
+                            class="relative bg-[#020617]/80 backdrop-blur-3xl rounded-[3rem] p-10 w-full border border-white/5 shadow-[0_40px_100px_rgba(0,0,0,0.6)] flex flex-col items-center">
+                            <h2 class="text-[28px] font-black text-white mb-10 tracking-tighter text-center uppercase">
+                                ¡Cotiza Ahora!</h2>
+
+                            <div class="w-full space-y-7">
+                                <div class="space-y-3">
+                                    <label class="text-[13px] font-bold text-white ml-2">Envío</label>
+                                    <div
+                                        class="flex items-center bg-white rounded-full h-[64px] px-6 shadow-xl relative">
+                                        <input type="number" id="montoEnviar" name="montoEnviar" value="0.00"
+                                            class="bg-transparent text-xl font-bold w-full outline-none text-slate-800 placeholder-slate-400"
+                                            placeholder="0.00">
+                                        <select id="montoEnviar_Moneda_icono"
+                                            onchange="handleChangeMonedaEnviarSelect()"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 bg-transparent border-none text-[11px] font-black text-slate-900 uppercase outline-none"
+                                            style="min-width: 80px;">
+                                            <option value="PP" data-image="img/simulador/usa.png">PyP</option>
+                                            <option value="PEN" data-image="img/simulador/peru.png">PEN</option>
+                                            <option value="CLP" data-image="img/simulador/chile.png">CLP</option>
+                                            <option value="COP" data-image="img/simulador/col.png">COL</option>
+                                            <option value="USDT" data-image="img/simulador/brasil.png">USDT</option>
+                                            <option value="ARS" data-image="img/simulador/argentina.png">ARS</option>
+                                            <option value="VEF" data-image="img/simulador/venezuela.png">VEF</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="px-4 space-y-2.5">
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Tipo de cambio:</span>
+                                        <span id="rate" class="text-emerald-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Comisión plataforma:</span>
+                                        <span id="comisionPlataforma" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Comisión de envío:</span>
+                                        <span id="comisionEnvio" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Impuestos:</span>
+                                        <span id="impuestos" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center text-[12px] pt-2 border-t border-white/5">
+                                        <span class="text-slate-400 font-medium">Resultado final:</span>
+                                        <span id="resultadoFinal" class="text-emerald-500 font-bold">-</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <label class="text-[13px] font-bold text-white ml-2">Recibo</label>
+                                    <div
+                                        class="flex items-center bg-white rounded-full h-[64px] px-6 shadow-xl relative">
+                                        <input type="text" id="montoRecibir" name="montoRecibir" value="0.00"
+                                            class="bg-transparent text-xl font-bold w-full outline-none text-slate-800"
+                                            oninput="validarCalculo()">
+                                        <select id="montoRecibir_Moneda_icono"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 bg-transparent border-none text-[11px] font-black text-slate-900 uppercase outline-none"
+                                            style="min-width: 80px;">
+                                            <option value="PP" disabled data-image="img/simulador/usa.png">PyP</option>
+                                            <option value="PEN" data-image="img/simulador/peru.png">PEN</option>
+                                            <option value="CLP" data-image="img/simulador/chile.png">CLP</option>
+                                            <option value="COP" data-image="img/simulador/col.png">COL</option>
+                                            <option value="USDT" data-image="img/simulador/brasil.png">USDT</option>
+                                            <option value="ARS" data-image="img/simulador/argentina.png">ARS</option>
+                                            <option value="VEF" data-image="img/simulador/venezuela.png">VEF</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4 pt-4">
+                                    <h3 class="text-[11px] font-black text-white uppercase tracking-[0.1em] ml-2">¿TIENE
+                                        UN CUPÓN?</h3>
+                                    <div
+                                        class="flex h-[56px] bg-[#0f172a]/50 rounded-2xl border border-white/5 overflow-hidden">
+                                        <input type="text" id="val_cupon" name="val_cupon" placeholder="INGRÉSELO AQUÍ"
+                                            class="bg-transparent w-full px-6 text-[11px] font-bold text-white outline-none placeholder:text-slate-600 uppercase">
+                                        <button onclick="applyCupon()"
+                                            class="bg-[#1e293b] hover:bg-emerald-600 px-8 text-[11px] font-black text-white uppercase tracking-widest transition-all">APLICAR</button>
+                                    </div>
+                                    <div id="cupon-status-container" class="mt-2">
+                                        <p id="cupon-error" class="text-red-400 text-xs" style="display:none;">Cupón
+                                            inválido</p>
+                                        <p id="cupon-success" class="text-emerald-400 text-xs" style="display:none;">
+                                            ¡Cupón correcto!</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="handleClickCotizacionWpp()"
+                                class="w-full mt-10 h-[64px] bg-[#0f172a] hover:bg-slate-800 border border-white/5 text-white rounded-full font-black text-sm uppercase tracking-widest shadow-2xl transition-all active:scale-95">
+                                INICIAR OPERACIÓN
+                            </button>
+
+                            <a href="#"
+                                class="mt-10 text-[11px] font-black text-emerald-500 uppercase tracking-widest hover:text-emerald-400 transition-colors">
+                                TERMINOS & CONDICIONES
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continúa en parte 2... -->
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="js/money.js"></script>
+    <script src="js/numeral.js"></script>
+    <script src="sections.js"></script>
+
+    <!-- Calculator Scripts -->
+    <script src="js/Simulador.js"></script>
+    <script>
+        // Format state for Select2
+        function formatState(state) {
+            if (!state.id) {
+                return state.text;
+            }
+            var $state = $(
+                '<span><img src="' + $(state.element).data('image') + '" style="width: 28px; height: 18px; margin-right: 4px;" /> ' + state.text + '</span>'
+            );
+            return $state;
+        }
+
+        $(document).ready(function () {
+            // Initialize Select2 for currency selectors
+            $('#montoEnviar_Moneda_icono').select2({
+                templateResult: formatState,
+                templateSelection: formatState,
+                minimumResultsForSearch: Infinity
+            });
+
+            $('#montoEnviar_Moneda_icono').on('change', function () {
+                validarCalculo();
+            });
+
+            $('#montoRecibir_Moneda_icono').select2({
+                templateResult: formatState,
+                templateSelection: formatState,
+                minimumResultsForSearch: Infinity
+            });
+
+            $('#montoRecibir_Moneda_icono').on('change', function () {
+                validarCalculo();
+            });
+
+            // Add input event listeners
+            $('#montoEnviar').on('input', function () {
+                validarCalculo();
+            });
+
+            $('#montoRecibir').on('input', function () {
+                validarCalculo();
+            });
+        });
+    </script>
+
+</body>
+
+</html>

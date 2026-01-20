@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solex Onyx | Digital Asset Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="mesh-background"></div>
+    <div class="noise"></div>
+
+    <!-- Banner Promocional -->
+    <div
+        class="bg-[#059669] text-white py-2.5 overflow-hidden whitespace-nowrap fixed top-0 left-0 right-0 z-[60] shadow-[0_4px_20px_rgba(16,185,129,0.3)]">
+        <div class="flex animate-promo-marquee gap-20 items-center">
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-gift text-white/80"></i>
+                <span class="text-white drop-shadow-sm">¡REGÍSTRATE AHORA Y OBTÉN HASTA +5% EN TUS INTERCAMBIOS!</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-crown text-white/80"></i>
+                <span class="text-white drop-shadow-sm">SISTEMA DE LEALTAD ONYX: TASAS PREFERENCIALES PARA USUARIOS
+                    REGISTRADOS</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-bolt text-white/80"></i>
+                <span class="text-white drop-shadow-sm">OPCIONAL: REGISTRA TU CUENTA PARA ACELERAR TUS
+                    LIQUIDACIONES</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+            <div class="flex items-center gap-6 text-[9px] font-black tracking-[0.25em] uppercase">
+                <i class="fa-solid fa-star text-white/80"></i>
+                <span class="text-white drop-shadow-sm">BONO DE BIENVENIDA ACTIVO: +5% ADICIONAL EN TU PRIMERA OPERACIÓN
+                    REGISTRADA</span>
+                <button
+                    class="bg-white text-[#059669] px-4 py-1 rounded-full text-[8px] font-black hover:bg-slate-100 transition-colors">REGISTRARME</button>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed top-12 left-0 right-0 z-40 px-6 transition-all">
+        <div
+            class="max-w-7xl mx-auto glass-nav rounded-[2rem] border border-white/5 h-20 flex justify-between items-center px-10 shadow-2xl">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-[0_0_30px_rgba(16,185,129,0.4)]">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black text-white tracking-tighter leading-none">SOLEX</span>
+                    <span class="text-[9px] font-black text-emerald-500 uppercase tracking-[0.4em]">Onyx Protocol</span>
+                </div>
+            </div>
+
+            <div
+                class="hidden lg:flex items-center gap-14 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                <a href="#hero" class="hover:text-white transition-all hover:tracking-[0.3em]">INICIO</a>
+                <a href="#history" class="hover:text-white transition-all hover:tracking-[0.3em]">REGISTRO</a>
+                <a href="#guide" class="hover:text-white transition-all hover:tracking-[0.3em]">SISTEMA</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-white text-slate-900 text-[10px] font-black uppercase tracking-[0.2em] px-10 py-3.5 rounded-2xl transition-all hover:bg-emerald-500 hover:text-white shadow-xl active:scale-95">
+                    ACCESO
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative pt-60 pb-60 overflow-hidden min-h-[95vh] flex items-center">
+            <div
+                class="absolute top-0 left-1/4 w-[1000px] h-[1000px] bg-emerald-500/5 blur-[150px] rounded-full -z-10 animate-pulse">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+
+                <!-- Lado Izquierdo -->
+                <div class="lg:col-span-7 space-y-12">
+
+                    <div class="space-y-8">
+                        <div
+                            class="inline-flex items-center gap-3 px-6 py-3 bg-emerald-500/10 rounded-full border border-emerald-400/30 text-[9px] font-black uppercase tracking-[0.25em] text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.15)] backdrop-blur-md">
+                            <i class="fa-solid fa-shield-halved text-emerald-400 animate-pulse"></i>
+                            INFRAESTRUCTURA BLINDADA: +2 AÑOS DE SOLIDEZ Y SEGURIDAD CERTIFICADA
+                        </div>
+
+                        <div class="space-y-4">
+                            <h1
+                                class="text-[5.5rem] md:text-[7rem] font-extrabold text-white leading-[1] tracking-tight">
+                                Tu dinero <br>
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-200 to-teal-400 italic font-black">
+                                    sin fronteras.
+                                </span>
+                            </h1>
+                        </div>
+
+                        <p class="text-xl md:text-2xl text-slate-400 max-w-2xl leading-relaxed font-medium opacity-90">
+                            Envía y recibe dinero en <span class="text-white font-bold">minutos</span>. Conectamos <span
+                                class="text-emerald-400 font-bold">8 países</span> con métodos de pago locales y el
+                            respaldo de una infraestructura líder con más de 2 años operando.
+                        </p>
+                    </div>
+
+                    <!-- Lista Técnica de Beneficios -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8 border-l-2 border-emerald-500/10 pl-8">
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-bolt text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">PAGOS
+                                    LOCALES</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Transferencias en minutos.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-shield-halved text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">2 AÑOS
+                                    OPERANDO</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Trayectoria y confianza
+                                    real.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-globe-americas text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">PRESENCIA
+                                    REGIONAL</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Activos en más de 8
+                                    países.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-lg">
+                                <i class="fa-solid fa-headset text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-1">SOPORTE
+                                    24/7</h4>
+                                <p class="text-slate-500 text-[10px] font-bold leading-tight">Atención directa y humana.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-6 pt-4">
+                        <button
+                            class="group/btn relative w-full md:w-auto overflow-hidden px-14 py-6 bg-gradient-to-br from-emerald-500 to-emerald-700 text-white rounded-[2rem] font-black text-sm uppercase tracking-[0.3em] shadow-[0_20px_40px_-10px_rgba(16,185,129,0.5)] transition-all hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-15px_rgba(16,185,129,0.6)] active:scale-95 active:translate-y-0 text-center">
+                            <span class="relative flex items-center justify-center gap-4">
+                                EMPEZAR CAMBIO
+                                <i
+                                    class="fa-solid fa-arrow-right-long text-xs transition-transform group-hover/btn:translate-x-2"></i>
+                            </span>
+                        </button>
+
+                        <div class="relative group/console">
+                            <div
+                                class="absolute -inset-1 bg-emerald-500/10 rounded-[2rem] blur-xl opacity-0 group-hover/console:opacity-100 transition-opacity">
+                            </div>
+                            <div
+                                class="relative bg-slate-950/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] p-1 flex items-center shadow-2xl">
+                                <div class="flex items-center gap-4 pl-6 pr-6 py-3 border-r border-white/5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                                        <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-sm"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-white text-lg font-black mono-font tracking-tighter leading-none">+12,501</span>
+                                        <span
+                                            class="text-slate-600 text-[7px] font-black uppercase tracking-[0.1em] mt-1.5 flex items-center gap-1.5">
+                                            <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                            REMISIONES HOY
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 pl-6 pr-8 py-3 bg-white/[0.01] rounded-r-[1.9rem]">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center">
+                                        <i class="fa-solid fa-bolt-lightning text-emerald-500 text-xs"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-emerald-400 text-lg font-black mono-font tracking-tighter leading-none italic">7.2<span
+                                                class="text-[10px] ml-0.5 opacity-50 not-italic uppercase">m</span></span>
+                                        <span
+                                            class="text-slate-600 text-[7px] font-black uppercase tracking-[0.1em] mt-1.5">TIEMPO
+                                            RECORD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Derecho: Widget -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative group w-full max-w-[540px]">
+                        <div
+                            class="absolute -inset-10 bg-emerald-500/10 blur-[100px] rounded-full opacity-50 group-hover:opacity-100 transition-all">
+                        </div>
+
+                        <!-- Widget Inline con Efecto Neon -->
+                        <div class="neon-card-wrapper pulse">
+                            <div class="neon-card-inner p-10 w-full flex flex-col items-center">
+                                <h2
+                                    class="text-[28px] font-black text-white mb-10 tracking-tighter text-center uppercase">
+                                    ¡Cotiza Ahora!</h2>
+
+                                <div class="w-full space-y-7">
+                                    <div class="space-y-3">
+                                        <label class="text-[13px] font-bold text-white ml-2">Envío</label>
+                                        <div
+                                            class="flex items-center bg-white rounded-full h-[64px] px-4 shadow-xl gap-2">
+                                            <input type="number" id="montoEnviar" name="montoEnviar"
+                                                class="bg-transparent text-xl font-bold flex-1 outline-none text-slate-900 placeholder:text-slate-300 min-w-0"
+                                                placeholder="0.00">
+                                            <div class="flex-shrink-0">
+                                                <select id="montoEnviar_Moneda_icono" class="currency-select">
+                                                    <option value="PP" data-image="img/simulador/usa.png"
+                                                        data-name="PayPal USD">PP</option>
+                                                    <option value="PEN" data-image="img/simulador/peru.png"
+                                                        data-name="Sol Peruano">PEN</option>
+                                                    <option value="CLP" data-image="img/simulador/chile.png"
+                                                        data-name="Peso Chileno">CLP</option>
+                                                    <option value="COP" data-image="img/simulador/col.png"
+                                                        data-name="Peso Colombiano">COP</option>
+                                                    <option value="USDT" data-image="img/simulador/brasil.png"
+                                                        data-name="Tether USD">USDT</option>
+                                                    <option value="ARS" data-image="img/simulador/argentina.png"
+                                                        data-name="Peso Argentino">ARS</option>
+                                                    <option value="VEF" data-image="img/simulador/venezuela.png"
+                                                        data-name="Bolívar">VEF</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="px-4 space-y-2.5">
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Tipo de cambio:</span>
+                                        <span id="rate" class="text-emerald-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Comisión plataforma:</span>
+                                        <span id="comisionPlataforma" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Comisión de envío:</span>
+                                        <span id="comisionEnvio" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Impuestos:</span>
+                                        <span id="impuestos" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Subtotal:</span>
+                                        <span id="subtotal" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[12px]">
+                                        <span class="text-slate-400 font-medium">Total a convertir:</span>
+                                        <span id="totalConvertir" class="text-slate-500 font-bold">-</span>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center text-[12px] pt-2 border-t border-white/5">
+                                        <span class="text-slate-400 font-medium">Resultado final:</span>
+                                        <span id="resultadoFinal" class="text-emerald-500 font-bold">-</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <label class="text-[13px] font-bold text-white ml-2">Recibo</label>
+                                    <div class="flex items-center bg-white rounded-full h-[64px] px-4 shadow-xl gap-2">
+                                        <input type="text" id="montoRecibir" name="montoRecibir"
+                                            class="bg-transparent text-xl font-bold flex-1 outline-none text-slate-900 placeholder:text-slate-300 min-w-0"
+                                            placeholder="0.00">
+                                        <div class="flex-shrink-0">
+                                            <select id="montoRecibir_Moneda_icono" class="currency-select">
+                                                <option value="PP" disabled data-image="img/simulador/usa.png"
+                                                    data-name="PayPal USD">PP</option>
+                                                <option value="PEN" data-image="img/simulador/peru.png"
+                                                    data-name="Sol Peruano">PEN</option>
+                                                <option value="CLP" data-image="img/simulador/chile.png"
+                                                    data-name="Peso Chileno">CLP</option>
+                                                <option value="COP" data-image="img/simulador/col.png"
+                                                    data-name="Peso Colombiano">COP</option>
+                                                <option value="USDT" data-image="img/simulador/brasil.png"
+                                                    data-name="Tether USD">USDT</option>
+                                                <option value="ARS" data-image="img/simulador/argentina.png"
+                                                    data-name="Peso Argentino">ARS</option>
+                                                <option value="VEF" data-image="img/simulador/venezuela.png"
+                                                    data-name="Bolívar">VEF</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4 pt-4">
+                                    <h3 class="text-[11px] font-black text-white uppercase tracking-[0.1em] ml-2">
+                                        ¿TIENE
+                                        UN CUPÓN?</h3>
+                                    <div
+                                        class="flex h-[56px] bg-[#0f172a]/50 rounded-2xl border border-white/5 overflow-hidden">
+                                        <input type="text" id="val_cupon" name="val_cupon" placeholder="INGRÉSELO AQUÍ"
+                                            class="bg-transparent w-full px-6 text-[11px] font-bold text-white outline-none placeholder:text-slate-600 uppercase">
+                                        <button onclick="applyCupon()"
+                                            class="bg-[#1e293b] hover:bg-emerald-600 px-8 text-[11px] font-black text-white uppercase tracking-widest transition-all">APLICAR</button>
+                                    </div>
+                                    <div id="cupon-status-container" class="mt-2">
+                                        <p id="cupon-error" class="text-red-400 text-xs" style="display:none;">Cupón
+                                            inválido</p>
+                                        <p id="cupon-success" class="text-emerald-400 text-xs" style="display:none;">
+                                            ¡Cupón correcto!</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="handleClickCotizacionWpp()"
+                                class="w-full mt-8 h-[60px] bg-gradient-to-r from-slate-800 to-slate-900 hover:from-emerald-600 hover:to-emerald-700 border border-white/10 text-white rounded-full font-black text-sm uppercase tracking-widest shadow-2xl transition-all active:scale-95">
+                                INICIAR OPERACIÓN
+                            </button>
+
+                            <a href="#"
+                                class="block w-full text-center mt-6 mb-4 text-[11px] font-bold text-emerald-400 uppercase tracking-widest hover:text-emerald-300 transition-colors underline underline-offset-4">
+                                TÉRMINOS & CONDICIONES
+                            </a>
+                        </div>
+                    </div><!-- /neon-card-inner -->
+                </div><!-- /neon-card-wrapper -->
+            </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="js/money.js"></script>
+    <script src="js/numeral.js"></script>
+    <script src="js/numeral.js"></script>
+    <script src="sections.js"></script>
+    <script src="js/data-loader.js"></script>
+
+    <!-- Calculator Scripts -->
+    <script src="js/Simulador.js"></script>
+    <script>
+        // Format state for Select2 dropdown (shows full info)
+        function formatState(state) {
+            if (!state.id) {
+                return state.text;
+            }
+            var currencyName = $(state.element).data('name') || '';
+            var $state = $(
+                '<div style="display: flex; align-items: center; padding: 6px 0; gap: 10px;">' +
+                '<img src="' + $(state.element).data('image') + '" style="width: 28px; height: 20px; border-radius: 4px; object-fit: cover; box-shadow: 0 1px 3px rgba(0,0,0,0.1);" onerror="this.style.display=\'none\'" />' +
+                '<div style="display: flex; flex-direction: column;">' +
+                '<span style="font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.2;">' + state.text + '</span>' +
+                '<span style="font-size: 10px; color: #64748b; font-weight: 500;">' + currencyName + '</span>' +
+                '</div>' +
+                '</div>'
+            );
+            return $state;
+        }
+
+        // Format selection (compact view for selected item)
+        function formatSelection(state) {
+            if (!state.id) {
+                return state.text;
+            }
+            var $state = $(
+                '<div style="display: flex; align-items: center; gap: 6px;">' +
+                '<img src="' + $(state.element).data('image') + '" style="width: 22px; height: 16px; border-radius: 3px; object-fit: cover;" onerror="this.style.display=\'none\'" />' +
+                '<span style="font-size: 12px; font-weight: 700;">' + state.text + '</span>' +
+                '</div>'
+            );
+            return $state;
+        }
+
+        $(document).ready(function () {
+            // Initialize Select2 for currency selectors
+            $('#montoEnviar_Moneda_icono').select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
+                minimumResultsForSearch: Infinity,
+                dropdownAutoWidth: true
+            });
+
+            $('#montoEnviar_Moneda_icono').on('change', function () {
+                validarCalculo();
+            });
+
+            $('#montoRecibir_Moneda_icono').select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
+                minimumResultsForSearch: Infinity,
+                dropdownAutoWidth: true
+            });
+
+            $('#montoRecibir_Moneda_icono').on('change', function () {
+                validarCalculo();
+            });
+
+            // Add input event listeners
+            $('#montoEnviar').on('input', function () {
+                validarCalculo();
+            });
+
+            $('#montoRecibir').on('input', function () {
+                validarCalculo();
+            });
+        });
+    </script>
+
+    <!-- Enhanced Select2 Styling -->
+    <style>
+        /* Select2 inside flexbox container */
+        .flex-shrink-0 .select2-container {
+            width: auto !important;
+            min-width: 95px !important;
+        }
+
+        /* Select2 Container */
+        .select2-container {
+            z-index: 9999 !important;
+        }
+
+        .select2-container--default .select2-selection--single {
+            height: 48px !important;
+            border: none !important;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+            border-radius: 24px !important;
+            padding: 0 8px !important;
+            display: flex !important;
+            align-items: center !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .select2-container--default .select2-selection--single:hover {
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%) !important;
+        }
+
+        .select2-container--default.select2-container--open .select2-selection--single {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        }
+
+        .select2-container--default.select2-container--open .select2-selection--single .select2-selection__rendered {
+            color: white !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 48px !important;
+            padding: 0 36px 0 12px !important;
+            color: #0f172a !important;
+            font-weight: 800 !important;
+            font-size: 13px !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered img {
+            width: 24px !important;
+            height: 18px !important;
+            border-radius: 3px !important;
+            object-fit: cover !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 48px !important;
+            right: 12px !important;
+            top: 0 !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow b {
+            border-color: #475569 transparent transparent transparent !important;
+            border-width: 6px 5px 0 5px !important;
+            margin-top: -3px !important;
+        }
+
+        .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+            border-color: white transparent transparent transparent !important;
+        }
+
+        /* Dropdown */
+        .select2-dropdown {
+            border: none !important;
+            border-radius: 20px !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+            overflow: hidden !important;
+            background: white !important;
+            margin-top: 8px !important;
+        }
+
+        .select2-results__options {
+            padding: 12px !important;
+            max-height: 280px !important;
+        }
+
+        .select2-results__option {
+            padding: 14px 16px !important;
+            border-radius: 14px !important;
+            margin: 4px 0 !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            color: #334155 !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            cursor: pointer !important;
+        }
+
+        .select2-results__option img {
+            width: 28px !important;
+            height: 20px !important;
+            border-radius: 4px !important;
+            object-fit: cover !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .select2-results__option:hover {
+            background: #f1f5f9 !important;
+            transform: translateX(4px) !important;
+        }
+
+        .select2-results__option--highlighted[aria-selected] {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            color: white !important;
+        }
+
+        .select2-results__option[aria-selected=true] {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+            color: white !important;
+        }
+
+        /* Flag in options */
+        .simulador-flag {
+            width: 28px !important;
+            height: 20px !important;
+            border-radius: 4px !important;
+            object-fit: cover !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 640px) {
+            .flex-shrink-0 .select2-container {
+                min-width: 80px !important;
+            }
+
+            .select2-container--default .select2-selection--single {
+                height: 44px !important;
+                border-radius: 22px !important;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {
+                line-height: 44px !important;
+                font-size: 11px !important;
+                padding: 0 26px 0 10px !important;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered img {
+                width: 20px !important;
+                height: 14px !important;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__arrow {
+                height: 44px !important;
+                right: 6px !important;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__arrow b {
+                border-width: 4px 3px 0 3px !important;
+            }
+
+            .select2-dropdown {
+                border-radius: 14px !important;
+                margin-top: 4px !important;
+            }
+
+            .select2-results__options {
+                padding: 6px !important;
+                max-height: 200px !important;
+            }
+
+            .select2-results__option {
+                padding: 10px 12px !important;
+                border-radius: 10px !important;
+                font-size: 12px !important;
+                gap: 8px !important;
+            }
+
+            .select2-results__option img,
+            .simulador-flag {
+                width: 22px !important;
+                height: 16px !important;
+            }
+        }
+
+        /* Fix dropdown position on mobile */
+        .select2-container--open .select2-dropdown--below {
+            border-top: none !important;
+        }
+
+        .select2-container--open .select2-dropdown--above {
+            border-bottom: none !important;
+        }
+
+        /* Hide search box */
+        .select2-container--default .select2-search--dropdown {
+            display: none !important;
+        }
+    </style>
+
+    <!-- Visitor Tracking -->
+    <script src="js/visitor-tracker.js"></script>
+
+</body>
+
+</html>
