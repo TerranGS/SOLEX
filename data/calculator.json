@@ -1,0 +1,93 @@
+{
+    "monedas": {
+        "PP": {
+            "nombre": "PayPal USD",
+            "bandera": "🇺🇸",
+            "tipoCambio": 1
+        },
+        "PEN": {
+            "nombre": "Sol Peruano",
+            "bandera": "🇵🇪",
+            "tipoCambio": 3.45
+        },
+        "CLP": {
+            "nombre": "Peso Chileno",
+            "bandera": "🇨🇱",
+            "tipoCambio": 910
+        },
+        "COP": {
+            "nombre": "Peso Colombiano",
+            "bandera": "🇨🇴",
+            "tipoCambio": 3923
+        },
+        "USDT": {
+            "nombre": "Tether",
+            "bandera": "💲",
+            "tipoCambio": 0.95
+        },
+        "ARS": {
+            "nombre": "Peso Argentino",
+            "bandera": "🇦🇷",
+            "tipoCambio": 1150
+        },
+        "VEF": {
+            "nombre": "Bolivar",
+            "bandera": "🇻🇪",
+            "tipoCambio": 350
+        }
+    },
+    "comisionesPorPar": {
+        "PEN_USDT": -0.04,
+        "PEN_PP": 0.022,
+        "PEN_ARS": -0.1144,
+        "PEN_CLP": -0.08,
+        "PEN_COP": -0.095,
+        "PEN_VEF": 0.23,
+        "USDT_PP": 0.09,
+        "USDT_PEN": -0.05,
+        "USDT_CLP": 0.01,
+        "USDT_ARS": -0.02,
+        "USDT_VEF": 0.17,
+        "PP_USDT": 0.07,
+        "PP_PEN": -0.03,
+        "PP_VEF": 0.29,
+        "PP_ARS": -0.02,
+        "PP_CLP": 0,
+        "COP_USDT": -0.06833,
+        "COP_PEN": -0.15275,
+        "COP_PP": -0.07885,
+        "COP_ARS": -0.14552,
+        "COP_CLP": -0.06451,
+        "COP_VEF": -0.01549,
+        "VEF_USDT": -0.30,
+        "VEF_PP": -0.37,
+        "VEF_CLP": -0.26,
+        "VEF_ARS": -0.23,
+        "VEF_PEN": -0.35,
+        "CLP_PEN": -0.11,
+        "CLP_ARS": -0.05,
+        "CLP_USDT": -0.02,
+        "CLP_VEF": 0.20,
+        "CLP_PP": 0,
+        "ARS_VEF": -0.11,
+        "ARS_PP": -0.18,
+        "ARS_PEN": -0.25,
+        "ARS_USDT": -0.16,
+        "ARS_CLP": -0.11
+    },
+    "comisionEnvio": {
+        "porcentaje": 0.09,
+        "impuestoIGV": 0.18
+    },
+    "cupones": [
+        {
+            "id": 1,
+            "codigo": "BIENVENIDO",
+            "descripcion": "Descuento de bienvenida",
+            "descuento": 0.05,
+            "activo": true,
+            "fechaExpiracion": "2026-12-31"
+        }
+    ],
+    "whatsapp": "51938113843"
+}

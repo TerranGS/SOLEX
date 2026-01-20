@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nombre": "Elena Rodríguez",
+        "ubicacion": "CARACAS, VENEZUELA",
+        "foto": "https://i.pravatar.cc/150?img=1",
+        "testimonio": "Solex es mi plataforma de confianza para recibir mis remesas. Seguridad total y atención por WhatsApp excelente.",
+        "calificacion": 5,
+        "activo": true
+    },
+    {
+        "id": 2,
+        "nombre": "Andrés Silva",
+        "ubicacion": "MEDELLÍN, COLOMBIA",
+        "foto": "https://i.pravatar.cc/150?img=12",
+        "testimonio": "Uso Solex para cambiar USDT a Pesos. Es transparente y sin comisiones ocultas. Recomendado 100%.",
+        "calificacion": 5,
+        "activo": true
+    }
+]

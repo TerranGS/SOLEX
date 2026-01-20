@@ -1,0 +1,24 @@
+[
+  {
+    "id": "SLX-928318",
+    "fecha": "09/01/2026",
+    "hora": "14:32:15",
+    "moneda_envio": "PP",
+    "moneda_envio_nombre": "PayPal",
+    "moneda_recibo": "PEN",
+    "moneda_recibo_nombre": "PEN",
+    "monto_final": 345.00,
+    "estado": "FINALIZADO"
+  },
+  {
+    "id": "SLX-465829",
+    "fecha": "10/01/2026",
+    "hora": "09:15:08",
+    "moneda_envio": "USDT",
+    "moneda_envio_nombre": "USDT",
+    "moneda_recibo": "VEF",
+    "moneda_recibo_nombre": "VES",
+    "monto_final": 19500.00,
+    "estado": "PROCESANDO"
+  }
+]

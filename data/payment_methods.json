@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "nombre": "Paypal",
+        "icono": "fa-brands fa-paypal",
+        "imagen": "",
+        "color": "#0070ba",
+        "descripcion": "Transferencias rápidas",
+        "activo": true,
+        "orden": 1
+    },
+    {
+        "id": 2,
+        "nombre": "Zelle",
+        "icono": "fa-solid fa-bolt",
+        "imagen": "",
+        "color": "#6d1ed4",
+        "descripcion": "Pagos instantáneos",
+        "activo": true,
+        "orden": 2
+    },
+    {
+        "id": 3,
+        "nombre": "Yape",
+        "icono": "fa-solid fa-star",
+        "imagen": "assets/img/payment_methods/yape_logo.png",
+        "color": "#722c85",
+        "descripcion": "Billetera peruana",
+        "activo": true,
+        "orden": 3
+    },
+    {
+        "id": 4,
+        "nombre": "Plin",
+        "icono": "fa-solid fa-circle",
+        "imagen": "",
+        "color": "#00a19a",
+        "descripcion": "Pagos en Perú",
+        "activo": true,
+        "orden": 4
+    },
+    {
+        "id": 5,
+        "nombre": "BCP",
+        "icono": "fa-solid fa-building-columns",
+        "imagen": "",
+        "color": "#002c77",
+        "descripcion": "Banco de crédito",
+        "activo": true,
+        "orden": 5
+    },
+    {
+        "id": 6,
+        "nombre": "Interbank",
+        "icono": "fa-solid fa-landmark",
+        "imagen": "",
+        "color": "#00a651",
+        "descripcion": "Banca peruana",
+        "activo": true,
+        "orden": 6
+    },
+    {
+        "id": 7,
+        "nombre": "Mercadopago",
+        "icono": "fa-solid fa-handshake",
+        "imagen": "",
+        "color": "#009ee3",
+        "descripcion": "Pagos latinoamérica",
+        "activo": true,
+        "orden": 7
+    },
+    {
+        "id": 8,
+        "nombre": "Binance",
+        "icono": "fa-brands fa-bitcoin",
+        "imagen": "",
+        "color": "#f0b90b",
+        "descripcion": "Liquidación inmediata",
+        "activo": true,
+        "orden": 8
+    }
+]
